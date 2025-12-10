@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Vote Musique</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Live by Request</h1>
+    <br>
+    <p>Sélectionnez vos 5 titres préférés ci-dessous.</p>
+  </header>
+
+  <form id="vote-form">
+    
+    <div id="music-container">
+      {{LISTE_ICI}}
+    </div>
+
+    <button type="submit" class="btn-valider">Valider mon vote</button>
+  
+  </form>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

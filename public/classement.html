@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Top Musiques</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <h1>Le Top Actuel</h1>
+  <p>Mis à jour en temps réel.</p>
+
+  <div id="classement" class="list-group">
+    <div style="padding:20px; text-align:center; color:#999;">Chargement...</div>
+  </div>
+
+  <a href="/musique" class="btn-primary" style="background:#E5E5EA; color:#000;">Retour au vote</a>
+
+  <script>
+    async function chargerClassement() {
+      try {
+        const res = await fetch('/api/classement');
+        const data = await res.json();
+        
+        const container = document.getElementById('classement');
+        
+        container.innerHTML = data.map((m, index) => `
+          <div class="list-item">
+            <div class="rank-badge">${index + 1}</div>
+            <div class="track-info">
+              <span class="track-title">${m.titre}</span>
+              <span class="track-artist">${m.artiste}</span>
+            </div>
+            <div class="vote-count">${m.votes} votes</div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    chargerClassement();
+    setInterval(chargerClassement, 2000);
+  </script>
+</body>
+</html>

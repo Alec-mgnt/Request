@@ -1,0 +1,374 @@
+:root {
+  --bg-color: #F2F2F7; 
+  --card-bg: #FFFFFF;
+  --text-primary: #000000;
+  --text-secondary: #8E8E93;
+  --accent-blue: #007AFF;
+  --accent-red: #FF3B30;
+  --radius-l: 24px;
+  --radius-m: 16px;
+  
+  /* --- NOUVELLE PALETTE (Vibrante) --- */
+  --box-blue-dark: #006d8f;
+  --box-cyan: #45c3d1;
+  --box-magenta: #d10072;
+  --box-red-pink: #ed3b53;
+  --box-orange: #ff9e45;
+  --box-yellow-pale: #fceea7;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 40px 20px 100px 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* IMAGE DE FOND FIXE */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  
+  background-image: url('/image/background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  line-height: 1;
+  color: #ffffff; /* Titre blanc */
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.8); /* Blanc légèrement transparent */
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- MENU BENTO (Accueil) --- */
+.bento-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.bento-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  border-radius: var(--radius-l);
+  font-size: 22px;
+  font-weight: 700;
+  transition: transform 0.2s, filter 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  color: white; /* Texte blanc pour le bento aussi */
+}
+
+.bento-item:active { transform: scale(0.96); filter: brightness(0.95); }
+.bento-item span { font-size: 16px; font-weight: 500; opacity: 0.7; margin-top: 5px; }
+
+/* Couleurs Bento mises à jour */
+.bg-blue { background-color: var(--box-blue-dark); }
+.bg-yellow { background-color: var(--box-orange); }
+.bg-green { background-color: var(--box-cyan); }
+.bg-purple { background-color: var(--box-magenta); }
+
+/* --- BOUTONS --- */
+.btn-primary, .btn-valider {
+  display: block;
+  width: 100%;
+  background: #000; /* Fond noir */
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2); /* Petit bord subtil */
+  padding: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent-blue);
+  margin-top: 15px;
+}
+
+/* --- CARDS (Vote) --- */
+
+#music-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; 
+  margin-top: 10px;
+  padding-bottom: 20px;
+}
+
+.music-card { position: relative; }
+.music-card input { display: none; }
+
+/* Style de base de la carte */
+.music-card label {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 24px; min-height: 120px; border-radius: var(--radius-l);
+  background: white; 
+  transition: 0.2s;
+  border: 3px solid transparent;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  color: white; /* Par défaut texte blanc car les couleurs sont vives */
+}   
+
+.music-card label h3 { margin: 0 0 5px 0; font-size: 20px; }
+.music-card label p { color: rgba(255, 255, 255, 0.8); }
+
+/* --- COULEURS DES CARTES (Boucle de 6) --- */
+/* On force l'application des couleurs même dans l'accordéon */
+.music-card:nth-child(6n+1) label { background-color: var(--box-blue-dark); }
+.music-card:nth-child(6n+2) label { background-color: var(--box-cyan); }
+.music-card:nth-child(6n+3) label { background-color: var(--box-magenta); }
+.music-card:nth-child(6n+4) label { background-color: var(--box-red-pink); }
+.music-card:nth-child(6n+5) label { background-color: var(--box-orange); }
+
+/* Le jaune pâle est clair, donc on met le texte en NOIR pour lire */
+.music-card:nth-child(6n+6) label { background-color: var(--box-yellow-pale); color: #000; }
+.music-card:nth-child(6n+6) label p { color: rgba(0, 0, 0, 0.6); }
+
+
+/* État sélectionné */
+.music-card input:checked + label { 
+  transform: scale(0.98); 
+  border-color: #fff; 
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* Ajustement alignement */
+.music-card label {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* --- ACCORDÉON PAR GENRE --- */
+
+/* Le bloc global - DARK GLASS (Pour aller avec le fond sombre) */
+.genre-group {
+  background: rgba(20, 20, 30, 0.6); /* Fond sombre transparent */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Bordure fine claire */
+
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.genre-group[open] {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+/* L'en-tête cliquable */
+.genre-header {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  cursor: pointer;
+  background: transparent;
+  font-weight: 700;
+  font-size: 18px;
+  user-select: none;
+  color: #fff; /* Titre en blanc sur le fond sombre */
+}
+
+.genre-header::-webkit-details-marker { display: none; }
+
+/* Flèche */
+.genre-header::after {
+  content: '›';
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.5);
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+  margin-left: 10px;
+}
+
+.genre-group[open] .genre-header::after {
+  transform: rotate(-90deg);
+  color: #fff;
+}
+
+.genre-title {
+  font-size: 19px;
+  color: #fff;
+}
+
+.genre-count {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+/* Contenu de l'accordéon */
+.genre-content {
+  padding: 0 16px 24px 16px;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* SURCHARGE IMPORTANTE POUR LES CARTES DANS L'ACCORDÉON */
+/* On s'assure que les cartes gardent leur couleur définie par le nth-child plus haut */
+.genre-content .music-card label {
+  /* On enlève le fond blanc/transparent forcé du code précédent */
+  /* background: ... est géré par les règles nth-child */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Bordure discrète */
+  min-height: auto;
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Quand on sélectionne une musique dans l'accordéon */
+.genre-content .music-card input:checked + label {
+  border-color: #fff;
+  filter: brightness(1.1); /* On illumine un peu la couleur */
+}
+
+/* ========================================= */
+/* --- LISTES (POUR ADMIN & CLASSEMENT) --- */
+/* ========================================= */
+
+.list-group {
+  /* On recrée la boîte avec l'effet verre sombre */
+  background: rgba(20, 20, 30, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  margin-top: 20px;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  
+  /* Ligne de séparation subtile */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: white; /* Texte blanc important ! */
+}
+
+/* On enlève la bordure du dernier élément */
+.list-item:last-child { border-bottom: none; }
+
+/* Mise en page du texte (Titre + Artiste) */
+.track-info { 
+    flex-grow: 1; 
+    text-align: left;
+    padding-right: 10px; /* Évite que le texte touche le bouton */
+}
+
+.track-title { 
+    font-weight: 600; 
+    display: block; 
+    font-size: 17px; 
+    color: white;
+}
+
+.track-artist { 
+    font-size: 14px; 
+    color: rgba(255, 255, 255, 0.7); /* Gris clair transparent */
+}
+
+/* Le petit badge rond avec le nombre de votes */
+.vote-count {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-right: 10px;
+  white-space: nowrap; /* Empêche le badge de se casser */
+}
+
+/* Le bouton rouge "Retirer" */
+.btn-delete {
+  background: var(--accent-red); /* Utilise ton rouge défini plus haut */
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-delete:hover {
+    opacity: 0.8;
+}
+
+/* Si tu utilises le classement avec médailles (optionnel) */
+.rank-badge {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin-right: 15px;
+}
+/* Couleurs spéciales pour le podium */
+.list-item:nth-child(1) .rank-badge { background: #FFD700; color: #000; box-shadow: 0 0 10px #FFD700; }
+.list-item:nth-child(2) .rank-badge { background: #C0C0C0; color: #000; }
+.list-item:nth-child(3) .rank-badge { background: #CD7F32; color: #000; }
